@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Tableau de bord{% endblock %}
+{% block content %}
+<h4 class="mb-4 fw-bold"><i class="bi bi-speedometer2 me-2"></i>Tableau de bord</h4>
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card stat-card border-primary p-3"><div class="text-muted small">Inscrits</div><div class="fs-2 fw-bold text-primary">{{ stats.inscrits }}</div><a href="/inscrits" class="small text-decoration-none">Voir la liste →</a></div></div>
+    <div class="col-md-3"><div class="card stat-card border-success p-3"><div class="text-muted small">Livres au catalogue</div><div class="fs-2 fw-bold text-success">{{ stats.livres }}</div><a href="/livres" class="small text-decoration-none">Voir le catalogue →</a></div></div>
+    <div class="col-md-3"><div class="card stat-card border-info p-3"><div class="text-muted small">Emprunts en cours</div><div class="fs-2 fw-bold text-info">{{ stats.emprunts_en_cours }}</div><a href="/emprunts" class="small text-decoration-none">Voir les emprunts →</a></div></div>
+    <div class="col-md-3"><div class="card stat-card border-danger p-3"><div class="text-muted small">⚠️ Retards > 10 jours</div><div class="fs-2 fw-bold text-danger">{{ stats.retards }}</div><a href="/rapports" class="small text-decoration-none">Voir les alertes →</a></div></div>
+</div>
+<div class="card p-4">
+    <h6 class="fw-bold mb-3">Actions rapides</h6>
+    <div class="d-flex gap-2">
+        <a href="/inscrits/nouveau" class="btn btn-outline-primary btn-sm"><i class="bi bi-person-plus me-1"></i>Nouvel inscrit</a>
+        <a href="/emprunts/nouveau" class="btn btn-outline-success btn-sm"><i class="bi bi-plus-circle me-1"></i>Nouvel emprunt</a>
+        <a href="/rapports" class="btn btn-outline-secondary btn-sm"><i class="bi bi-bar-chart me-1"></i>Voir les rapports</a>
+    </div>
+</div>
+{% endblock %}

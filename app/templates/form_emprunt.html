@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Nouvel Emprunt{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-4"><i class="bi bi-plus-circle me-2"></i>Enregistrer un Emprunt</h4>
+<div class="card" style="max-width:500px"><div class="card-body">
+    <form method="post">
+        <div class="mb-3"><label class="form-label">Inscrit *</label>
+            <select name="id_inscrit" class="form-select" required>
+                <option value="">-- Choisir un inscrit --</option>
+                {% for i in inscrits %}<option value="{{ i.id_inscrit }}">{{ i.label }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="mb-3"><label class="form-label">Exemplaire disponible *</label>
+            <select name="id_exemplaire" class="form-select" required>
+                <option value="">-- Choisir un exemplaire --</option>
+                {% for e in exemplaires %}<option value="{{ e.id_exemplaire }}">{{ e.label }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="mb-3"><label class="form-label">Durée (jours, max 30) *</label><input type="number" name="delai_jours" class="form-control" value="14" min="1" max="30" required></div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-success">Enregistrer</button>
+            <a href="/emprunts" class="btn btn-outline-secondary">Annuler</a>
+        </div>
+    </form>
+</div></div>
+{% endblock %}

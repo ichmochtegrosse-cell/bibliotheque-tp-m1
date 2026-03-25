@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Inscrits{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold mb-0"><i class="bi bi-people me-2"></i>Inscrits</h4>
+    <a href="/inscrits/nouveau" class="btn btn-primary btn-sm"><i class="bi bi-person-plus me-1"></i>Ajouter</a>
+</div>
+<div class="card"><div class="card-body p-0">
+    <table class="table table-hover mb-0">
+        <thead class="table-light"><tr><th>Nom</th><th>Prénom</th><th>Email</th><th>Téléphone</th><th class="text-center">Score fidélité</th><th class="text-center">Emprunts actifs</th></tr></thead>
+        <tbody>
+        {% for i in inscrits %}
+        <tr>
+            <td>{{ i.nom }}</td><td>{{ i.prenom }}</td><td>{{ i.email }}</td>
+            <td>{{ i.telephone or '<span class="text-muted">Non renseigné</span>'|safe }}</td>
+            <td class="text-center"><span class="badge bg-warning text-dark">⭐ {{ i.score_fidelite }}</span></td>
+            <td class="text-center">{% if i.emprunts_actifs > 0 %}<span class="badge bg-info">{{ i.emprunts_actifs }}</span>{% else %}<span class="text-muted">0</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div></div>
+{% endblock %}
